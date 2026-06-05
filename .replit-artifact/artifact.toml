@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Dynamic Website"
+version = "1.0.0"
+id = "artifacts/dynamic-website"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19203
+
+[services.development]
+run = "pnpm --filter @workspace/dynamic-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dynamic-website", "run", "build" ]
+publicDir = "artifacts/dynamic-website/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19203"
+BASE_PATH = "/"
